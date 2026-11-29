@@ -67,15 +67,26 @@ python3 teller/teller.py --quest     # play it in a terminal
 python3 teller/teller.py --quest --list
 python3 sandbox/ecosystem.py         # the Sounds, one tide-cycle
 python3 sandbox/ecosystem.py --check # the sandbox's invariants hold
+node tools/check_engine.js           # the page's own engine plays
 ```
 
 Run `tools/validate.py` before committing — CI runs it too, along with the
-parse gate, the sandbox's `--check`, a full scripted playthrough, a guard
+parse gate, the sandbox's `--check`, `tools/check_engine.js` (the page's
+`<script>` run in Node against a stub DOM: every route plays, the log
+hides stages ahead, choices converge, variants follow their choice, saves
+replay, keyless beats play; Node built-ins only, added on Dermot's ruling
+of 2026-11-29 after three engine defects had been visible only from
+JavaScript), a full scripted playthrough, a guard
 that the shared tool stays world-agnostic, a check that no build
 artifacts are tracked, and `tools/check_docs.py` (standard library only:
 every relative link in a Markdown file resolves, no file carries two
 front-matter blocks, and the counts the README states match what is on
-disk). CI installs nothing, and should stay that way.
+disk). CI installs nothing, and should stay that way: Python and Node are
+the two runtimes the runner ships, and both checks use their standard
+libraries only. Run `node tools/check_engine.js` after any change to the
+ENGINE section or the page shell; `--digest` prints a hash of what every
+route showed, for a before-and-after comparison by hand (never a gate,
+since prose edits change it).
 
 The README names its proof: every bullet there that claims a capability
 names the check that proves it (file and check name) or says the test is
