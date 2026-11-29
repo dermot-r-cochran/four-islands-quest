@@ -26,7 +26,9 @@ transcript. Two sidebar systems frame the story:
   every chapter a `heldLine`) and `ci.yml`, *The engine's literals
   parse* (a `logTitle`, if present, is a non-empty string and the
   shell has the heading to replace). That stages ahead stay hidden
-  on the page has no test yet: not yet implemented.
+  on the page: `tools/check_engine.js`, *stages ahead stay hidden*
+  (at every step of every route, the log lists the stages reached
+  and none ahead, then the held line).
 - **Companies** is a light faction layer: factions nest (`sub` /
   `of`), keep a *seat*, carry a *quest*, and hold members. Chapters
   choose which companies stand behind them. The panel is
@@ -138,13 +140,14 @@ the top of `index.html` and the engine below them needs no edits at all.
 rule, what not to add, and what to run before committing. It is written for
 Claude Code and reads perfectly well as documentation for a person.
 
-Four strings in the page shell, outside the data, still belong to the demo
+Five strings in the page shell, outside the data, still belong to the demo
 world, and a fork replaces them by hand: the page's `<title>` and its `<h1>`, both "The
 Kingdom of the Four Sounds" (lines 6 and 91 of `index.html`); the quest-log
 card's heading, "The Crossing" (line 106), which a chapter's `logTitle`
-replaces while that chapter is open; and the About card's link "The
+replaces while that chapter is open; the About card's link "The
 Sounds, today", which points at `sounds/`, the sandbox's daily page (line
-121). The saves sit under the `four-islands-` localStorage prefix (the
+121); and its link "The repository", which points at this repository on
+GitHub (line 124). The saves sit under the `four-islands-` localStorage prefix (the
 `CURRENT_KEY` and `saveKey` lines in the engine); a fork served from the
 same origin as another world, or as this one, keeps its saves apart by
 giving that prefix a name of its own.
@@ -159,13 +162,27 @@ python3 -m compileall -q teller tools sandbox   # everything parses
 python3 tools/validate.py                       # the world data holds together
 python3 sandbox/ecosystem.py --check            # the sandbox's invariants hold
 python3 tools/check_docs.py                     # the docs hold together
+node tools/check_engine.js                      # the page's own engine plays
 ```
 
 `tools/check_docs.py` reads the Markdown files: every relative link
 resolves to something in the repository, no file carries two
 front-matter blocks, and the counts this README states — four data
-structures, four editions, six spine facts, the four shell strings at
+structures, four editions, six spine facts, the five shell strings at
 the lines named above — match what is on disk.
+
+`tools/check_engine.js` runs the page's own `<script>` in Node, the
+runtime the GitHub runner ships, against a small stub of the DOM and of
+localStorage, using Node's built-in modules only. The Python checks read
+the world as data, so a fault in the page's JavaScript (a render that
+throws at one beat) passed them all until now. It plays every route
+through the chapters, looking at every examinable and company on the
+way, and checks the four things above that only the page can show,
+plus placeholder worlds whose beats leave out `choices` or `presences`.
+It reads the world from the page rather than knowing it, so a fork's
+world is checked the same way. `--digest` prints a hash of what each
+route showed, for comparing two versions of the page by hand; it is
+never a gate.
 
 A second workflow, `pages.yml`, publishes `index.html` to GitHub Pages on
 every push to `main` and once a day: it copies that one file into a staging
@@ -209,8 +226,10 @@ engine below them never needs editing to add content.
   `continueLabel`. Proof: `tools/validate.py`, `check_quest` (an
   `id`, a `log` and `enter` text on every beat; every `examine` key
   in `EXAMINE`; a label and text on every choice; a way onward from
-  every beat). That every choice converges is the engine's shape,
-  not a check: not yet implemented.
+  every beat). That every choice converges: `tools/check_engine.js`,
+  *every choice converges* (on the page, any choice at a beat opens
+  the next beat). That a beat may leave out `choices` or `presences`:
+  `tools/check_engine.js`, *keyless beats play*.
 - `EXAMINE` — `{key: {label, text}}` lookables, shared across
   chapters. Proof: `tools/validate.py`, `check_quest` (warns on an
   examinable nothing looks at).
@@ -233,7 +252,9 @@ engine below them never needs editing to add content.
   somewhere, early enough counting its delay; a variant names only
   those fields, ones its node has, and never `choices`; warns on a
   fact nothing reads). That the page shows a variant only after its
-  choice has no test yet: not yet implemented.
+  choice: `tools/check_engine.js`, *a variant only after its choice*
+  (in a placeholder world; a `+1` fact waits a chapter, and
+  restarting the chapter withdraws it).
 - A beat or a choice may carry a `picture: {src, alt, credit}`.
   Proof: `ci.yml`, *Every picture a chapter names is in the
   repository* (the file exists and has alt text).
@@ -241,7 +262,9 @@ engine below them never needs editing to add content.
 Saves hold structure, not prose (`{kind, beat, choice, key}`
 history entries replayed against the data), so editing text never
 corrupts a save — the transcript simply re-renders from the
-current data. No test replays a save yet: not yet implemented.
+current data. Proof: `tools/check_engine.js`, *a save replays* (a
+reload shows the same transcript, and the same saves against edited
+prose show the new prose at the same places).
 
 ## License
 

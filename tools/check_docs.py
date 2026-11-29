@@ -10,7 +10,7 @@ Three checks, all on the sources, none needing a build:
    stray fragment left by a merge takes.
 3. The counts the README states match what is on disk: the data structures
    in `index.html`, the sandbox's editions, the spine facts in `WORLD.md`,
-   and the page-shell strings at the lines the README names.
+   and the page-shell strings, how many and at the lines the README names.
 
 This file is this repository's own; it is not one of the shared tools.
 
@@ -184,7 +184,12 @@ def check_counts(root: str) -> None:
         (r"lines \d+ and (\d+) of\s+`index\.html`", "The Kingdom of the Four Sounds"),
         (r"\"The Crossing\" \(line (\d+)\)", "The Crossing"),
         (r"daily page \(line\s+(\d+)\)", 'href="sounds/"'),
+        (r"on\s+GitHub \(line\s+(\d+)\)", ">The repository</a>"),
     ]
+    compare("shell strings",
+            stated(readme, r"\b(\w+) strings in the page shell\b",
+                   "the shell-string count"),
+            len(shell), "tools/check_docs.py's list of shell lines")
     for pattern, needle in shell:
         m = re.search(pattern, readme)
         if not m:

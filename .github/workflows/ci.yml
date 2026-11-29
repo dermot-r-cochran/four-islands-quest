@@ -5,10 +5,12 @@ on:
     branches: [main]
   pull_request:
 
-# Everything here runs on the Python that ships with the runner.
-# The engine has no build and the tools have no dependencies, so CI
-# installs nothing — if that ever stops being true, something has gone
-# wrong with the repository rather than with this file.
+# Everything here runs on the Python and the Node that ship with the
+# runner. The engine has no build and the tools have no dependencies, so
+# CI installs nothing — if that ever stops being true, something has gone
+# wrong with the repository rather than with this file. Node joined the
+# gate on Dermot's ruling of 29 November 2026, so that the page's own
+# JavaScript is run, not only read.
 
 jobs:
   check:
@@ -68,6 +70,12 @@ jobs:
 
       - name: The docs hold together
         run: python3 tools/check_docs.py
+
+      # The page's <script> in real JavaScript: every route, the quest
+      # log, convergence, variants, save replay and keyless beats. Node's
+      # built-in modules only.
+      - name: The page's own engine plays
+        run: node tools/check_engine.js
 
       - name: Play the quest end to end
         run: |
