@@ -14,6 +14,13 @@ It is meant to be forked. The demo ends where somebody else's world begins,
 and the repository is arranged so that the fastest path to a new world is
 replacing data rather than writing code.
 
+**A sample story engine, with no story arc to finish** (Dermot, 7 December
+2026: *"written as a kind of sample story engine. I don't have a well defined
+story arc for it."*). The engine is the point; the Four Sounds is a demo. No
+chapter is owed, the held "The Third Island" is not a gap, and no review,
+sweep or next-improvement pass should report the missing arc or chapters as
+a flaw or propose an arc. A chapter is written only on his direction.
+
 ## The prime directive
 
 **Everything the player can meet lives in four data structures at the top of
