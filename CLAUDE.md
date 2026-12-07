@@ -19,7 +19,10 @@ replacing data rather than writing code.
 story arc for it."*). The engine is the point; the Four Sounds is a demo. No
 chapter is owed, the held "The Third Island" is not a gap, and no review,
 sweep or next-improvement pass should report the missing arc or chapters as
-a flaw or propose an arc. A chapter is written only on his direction.
+a flaw or propose an arc. A chapter is written only on his direction. Nor
+is the demo set in Star Rangers' Kingdom of the Five Islands: his ruling of
+2026-09-19 keeps the two *"completely disjoint"* (see *This is its own
+world*, below).
 
 ## The prime directive
 
@@ -299,7 +302,9 @@ placing it on one is a story change and his.
 **This is its own world, and the mainland shore is unnamed** (Dermot's
 ruling, 2026-09-06, choosing *separate worlds, mainland unnamed* over naming
 the shore or joining the two records). The Kingdom of the Four Sounds is
-not the Kingdom of the Four Islands in the `star-rangers` repository, and
+not the Kingdom of the Five Islands in the `star-rangers` repository (first
+filed there as the Four Islands; re-filed 2026-09-19, the count varying by
+record), and
 the two never cross: *Difenland* and *Kalenjar* are regions of that other
 kingdom's islands, not this mainland, and that world has no mainland at
 all. Here, Carrow — the bridge that is down again in Chapter One — is the
