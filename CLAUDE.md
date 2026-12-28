@@ -84,9 +84,9 @@ Run `tools/validate.py` before committing — CI runs it too, along with the
 parse gate, the sandbox's `--check`, `tools/check_engine.js` (the page's
 `<script>` run in Node against a stub DOM: every route plays, the log
 hides stages ahead, choices converge, variants follow their choice, saves
-replay, keyless beats play; Node built-ins only, added on Dermot's ruling
-of 2026-11-29 after three engine defects had been visible only from
-JavaScript), a full scripted playthrough, a guard
+replay, a finished chapter can grow, keyless beats play; Node built-ins
+only, added on Dermot's ruling of 2026-11-29 after three engine defects had
+been visible only from JavaScript), a full scripted playthrough, a guard
 that the shared tool stays world-agnostic, a check that no build
 artifacts are tracked, and `tools/check_docs.py` (standard library only:
 every relative link in a Markdown file resolves, no file carries two
