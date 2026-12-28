@@ -72,8 +72,8 @@ jobs:
         run: python3 tools/check_docs.py
 
       # The page's <script> in real JavaScript: every route, the quest
-      # log, convergence, variants, save replay and keyless beats. Node's
-      # built-in modules only.
+      # log, convergence, variants, save replay, a grown chapter and
+      # keyless beats. Node's built-in modules only.
       - name: The page's own engine plays
         run: node tools/check_engine.js
 

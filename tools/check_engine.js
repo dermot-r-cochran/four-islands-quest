@@ -37,6 +37,11 @@
  *                          same transcript, and the same saves against
  *                          edited prose show the new prose at the same
  *                          places
+ *   a finished chapter grows
+ *                          in a placeholder world, a reader who finished a
+ *                          chapter before it gained a beat at its end meets
+ *                          that beat's prose with its choices, once, and
+ *                          the chapter still plays to its endcard
  *   keyless beats play     placeholder worlds whose beats leave out
  *                          `choices` (beside a `continueLabel`) or
  *                          `presences`, or give `choices: []`, play to
@@ -408,6 +413,38 @@ function checkSaves() {
   if (!transcriptText(edited).includes("TOLD-AFTER")) fail(C, "the saved choice is not replayed against edited prose");
 }
 
+/* CLAUDE.md lets a published chapter grow at its end. A finished save
+   then stands at a beat its history never opened. */
+function checkGrowth() {
+  const C = "a finished chapter grows";
+  const short = [plainBeat("a"), plainBeat("b")];
+  const next = chapter("g2", [plainBeat("z")], null);
+  const before = worldSource(world([chapter("g1", short, "On."), next]));
+  const grown = worldSource(world([chapter("g1", [...short, plainBeat("c")], "On."), next]));
+  const logs = (p) => beatTitles(p).map((el) => el.textContent).join(", ");
+  /* the reader comes back to the chapter itself, or by the picker */
+  for (const byPicker of [false, true]) {
+    const label = byPicker ? "reopened from the picker" : "reloaded";
+    const storage = new Map();
+    const p = load(storage, before);
+    choiceButtons(p)[0].click();
+    choiceButtons(p)[0].click();
+    if (byPicker) endcardButton(p).click();
+    const back = load(storage, grown);
+    if (byPicker) back.byId.chapters.children[0].click();
+    if (logs(back) !== "Stage a, Stage b, Stage c" ||
+        !transcriptText(back).endsWith("You are at c.")) {
+      fail(C, `${label}: the new beat's choices show without its prose (transcript: ${logs(back)})`);
+    }
+    const again = load(storage, grown);
+    if (view(again) !== view(back)) fail(C, `${label}: a second visit does not show the same page`);
+    choiceButtons(again)[0].click();
+    if (again.byId.endcard.hidden) fail(C, `${label}: the grown chapter does not reach its endcard`);
+    const done = load(storage, grown);
+    if (view(done) !== view(again)) fail(C, `${label}: the finished chapter does not replay`);
+  }
+}
+
 function checkKeyless() {
   for (const [name, w] of Object.entries(KEYLESS)) {
     const label = "keyless beats play";
@@ -432,6 +469,7 @@ routes.forEach((route, r) => {
 });
 guarded("a variant only after its choice", "placeholder world", checkVariants);
 guarded("a save replays", "placeholder world", checkSaves);
+guarded("a finished chapter grows", "placeholder world", checkGrowth);
 checkKeyless();
 
 if (DIGEST) {

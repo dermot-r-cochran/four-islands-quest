@@ -1083,9 +1083,13 @@ function choose(i) {
   scrollToNew(el);
 }
 
+/* A fresh save opens its first beat here. So does a finished save whose
+   chapter has since grown a beat at its end: it stands at a beat its
+   history never opened, and would offer the choices without the prose. */
 function ensureOpened() {
-  if (state.history.length === 0) {
-    state.history.push({ kind: "beat", beat: 0 });
+  const opened = state.history.some((e) => e.kind === "beat" && e.beat === state.beat);
+  if (!opened && state.beat < beats().length) {
+    state.history.push({ kind: "beat", beat: state.beat });
     saveState();
   }
 }

@@ -177,7 +177,7 @@ localStorage, using Node's built-in modules only. The Python checks read
 the world as data, so a fault in the page's JavaScript (a render that
 throws at one beat) passed them all until now. It plays every route
 through the chapters, looking at every examinable and company on the
-way, and checks the four things above that only the page can show,
+way, and checks the five things in this README that only the page can show,
 plus placeholder worlds whose beats leave out `choices` or `presences`.
 It reads the world from the page rather than knowing it, so a fork's
 world is checked the same way. `--digest` prints a hash of what each
@@ -187,7 +187,8 @@ never a gate.
 A second workflow, `pages.yml`, publishes `index.html` to GitHub Pages on
 every push to `main` and once a day: it copies that one file into a staging
 directory, has the sandbox write the day's four chronicles beside it,
-and hands all five to Pages. It installs nothing either.
+and hands all five to Pages, with the pictures in `reference/` that a
+chapter can name. It installs nothing either.
 
 `tools/validate.py` is the useful one. It reads the world out of
 `index.html` and fails on what is always wrong — a beat looking at an
@@ -264,7 +265,10 @@ history entries replayed against the data), so editing text never
 corrupts a save — the transcript simply re-renders from the
 current data. Proof: `tools/check_engine.js`, *a save replays* (a
 reload shows the same transcript, and the same saves against edited
-prose show the new prose at the same places).
+prose show the new prose at the same places). A chapter that gains a
+beat at its end shows that beat, prose and choices, to a reader who had
+already finished it. Proof: `tools/check_engine.js`, *a finished chapter
+grows*.
 
 ## License
 
